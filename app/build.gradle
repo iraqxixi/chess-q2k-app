@@ -7,7 +7,7 @@ plugins {
 // an installable APK for testing. Set these secrets for a real release key:
 //   KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
 def keystorePath = System.getenv('KEYSTORE_PATH')
-def hasReleaseKey = keystorePath != null && file(keystorePath).exists()
+def hasReleaseKey = keystorePath != null && !keystorePath.trim().isEmpty() && file(keystorePath).exists()
 
 android {
     namespace 'com.hadi.chessanalyzer'
