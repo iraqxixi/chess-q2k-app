@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Optional release signing from environment (GitHub Secrets in CI).
+// If absent, release falls back to the debug key so CI always produces
+// an installable APK for testing. Set these secrets for a real release key:
+//   KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+def keystorePath = System.getenv('KEYSTORE_PATH')
+def hasReleaseKey = keystorePath != null && file(keystorePath).exists()
+
+android {
+    namespace 'com.hadi.chessanalyzer'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.hadi.chessanalyzer'
+        minSdk 26
+        targetSdk 34
+        versionCode 102
+        versionName '1.2'
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // Extract native engines at install so they can be executed via UCI.
+            useLegacyPackaging true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
