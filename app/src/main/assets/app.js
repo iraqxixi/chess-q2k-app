@@ -768,11 +768,11 @@ window.onSharedText = function (text) {
 
 // ---------- Screens ----------
 var SCREENS = [
-  { id: 'board', label: 'الرقعة', icon: '♞' },
-  { id: 'play', label: 'العب', icon: '♟' },
-  { id: 'learn', label: 'تعلّم', icon: '♜' },
-  { id: 'archive', label: 'الأرشيف', icon: '♝' },
-  { id: 'more', label: 'المزيد', icon: '♛' }
+  { id: 'board', label: 'الرقعة', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/></svg>' },
+  { id: 'play', label: 'العب', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.8v6.4L15.4 12z" fill="currentColor" stroke="none"/></svg>' },
+  { id: 'learn', label: 'تعلّم', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5z"/></svg>' },
+  { id: 'archive', label: 'الأرشيف', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1.6"/><path d="M5.5 9v9.2A1.8 1.8 0 0 0 7.3 20h9.4a1.8 1.8 0 0 0 1.8-1.8V9"/><path d="M9.8 13h4.4"/></svg>' },
+  { id: 'more', label: 'المزيد', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>' }
 ];
 function switchScreen(id) {
   state.screen = id;
